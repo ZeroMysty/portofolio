@@ -132,6 +132,62 @@ export const faceFragmentCount = faceFragments.length;
 const cameraScale = 1.45;
 const viewBoxCenterX = 217;
 const viewBoxCenterY = 199;
+// 20 interlocking faceted polygons forming a wide, organic abstract silhouette (x: -48..482, y: 58..340)
+const aboutBoxFacets = [
+  // Row 1 (y: 58..132, 5 facets)
+  { d: "M-24 76L88 58L80 128L-46 136Z", fill: "#0c1426", cx: 24, cy: 100 },
+  { d: "M88 58L206 70L196 132L80 128Z", fill: "#101b33", cx: 142, cy: 97 },
+  { d: "M206 70L326 60L316 130L196 132Z", fill: "#0e172c", cx: 261, cy: 98 },
+  { d: "M326 60L448 78L436 134L316 130Z", fill: "#121f3a", cx: 382, cy: 100 },
+  { d: "M448 78L482 128L436 134Z", fill: "#0d162a", cx: 455, cy: 113 },
+  // Row 2 (y: 128..202, 5 facets)
+  { d: "M-46 136L80 128L88 198L-52 202Z", fill: "#0f1930", cx: 18, cy: 166 },
+  { d: "M80 128L196 132L192 200L88 198Z", fill: "#0b1324", cx: 139, cy: 164 },
+  { d: "M196 132L316 130L322 199L192 200Z", fill: "#111c36", cx: 256, cy: 165 },
+  { d: "M316 130L436 134L428 201L322 199Z", fill: "#0d162a", cx: 376, cy: 166 },
+  { d: "M436 134L482 128L486 198L428 201Z", fill: "#101b33", cx: 458, cy: 165 },
+  // Row 3 (y: 198..272, 5 facets)
+  { d: "M-52 202L88 198L78 268L-26 280Z", fill: "#0c1528", cx: 22, cy: 237 },
+  { d: "M88 198L192 200L202 270L78 268Z", fill: "#121e38", cx: 140, cy: 234 },
+  { d: "M192 200L322 199L312 269L202 270Z", fill: "#0c1426", cx: 257, cy: 235 },
+  { d: "M322 199L428 201L418 268L312 269Z", fill: "#101b33", cx: 370, cy: 234 },
+  { d: "M428 201L486 198L466 270L418 268Z", fill: "#0e172c", cx: 450, cy: 234 },
+  // Row 4 (y: 268..340, 5 facets)
+  { d: "M-26 280L78 268L68 334L8 322Z", fill: "#101a32", cx: 32, cy: 301 },
+  { d: "M78 268L202 270L192 332L68 334Z", fill: "#0d162a", cx: 135, cy: 301 },
+  { d: "M202 270L312 269L322 340L192 332Z", fill: "#0f1930", cx: 257, cy: 303 },
+  { d: "M312 269L418 268L408 330L322 340Z", fill: "#0b1324", cx: 365, cy: 302 },
+  { d: "M418 268L466 270L440 322L408 330Z", fill: "#111c36", cx: 433, cy: 298 },
+];
+
+// 20 interlocking faceted polygons split into 3 organic abstract Service panels:
+// Left (Starter: x -75..95), Center (UMKM: x 132..302), Right (Bisnis: x 339..509), y: 24..374
+const serviceBoxFacets = [
+  // Left Panel — Starter (7 facets)
+  { d: "M-66 34L12 24L8 112L-75 118Z", fill: "#0c1426", cx: -30, cy: 72 },
+  { d: "M12 24L92 36L88 114L8 112Z", fill: "#101b33", cx: 50, cy: 72 },
+  { d: "M-75 118L8 112L14 202L-72 206Z", fill: "#0f1930", cx: -31, cy: 160 },
+  { d: "M8 112L88 114L95 204L14 202Z", fill: "#0b1324", cx: 51, cy: 160 },
+  { d: "M-72 206L14 202L6 292L-68 296Z", fill: "#0c1528", cx: -30, cy: 249 },
+  { d: "M14 202L95 204L90 294L6 292Z", fill: "#121e38", cx: 51, cy: 248 },
+  { d: "M-68 296L90 294L82 370L-56 364Z", fill: "#101a32", cx: 12, cy: 331 },
+  // Center Panel — UMKM (6 facets)
+  { d: "M136 34L218 24L214 114L132 118Z", fill: "#0e172c", cx: 175, cy: 72 },
+  { d: "M218 24L298 36L302 116L214 114Z", fill: "#121f3a", cx: 258, cy: 72 },
+  { d: "M132 118L214 114L220 226L134 230Z", fill: "#111c36", cx: 175, cy: 172 },
+  { d: "M214 114L302 116L298 228L220 226Z", fill: "#0d162a", cx: 258, cy: 171 },
+  { d: "M134 230L220 226L216 374L142 364Z", fill: "#0c1426", cx: 178, cy: 298 },
+  { d: "M220 226L298 228L290 366L216 374Z", fill: "#101b33", cx: 256, cy: 298 },
+  // Right Panel — Bisnis (7 facets)
+  { d: "M342 36L424 24L420 112L339 116Z", fill: "#0c1426", cx: 381, cy: 72 },
+  { d: "M424 24L502 38L509 118L420 112Z", fill: "#101b33", cx: 464, cy: 73 },
+  { d: "M339 116L420 112L426 204L342 206Z", fill: "#0f1930", cx: 382, cy: 160 },
+  { d: "M420 112L509 118L506 206L426 204Z", fill: "#0b1324", cx: 465, cy: 160 },
+  { d: "M342 206L426 204L418 292L344 294Z", fill: "#0c1528", cx: 382, cy: 249 },
+  { d: "M426 204L506 206L500 296L418 292Z", fill: "#121e38", cx: 462, cy: 249 },
+  { d: "M344 294L500 296L488 366L354 372Z", fill: "#111c36", cx: 422, cy: 332 },
+];
+
 const tileWidth = 800;
 const tileHeight = 540;
 
@@ -286,6 +342,10 @@ export function GeometricFace({
   const faceMeshRef = useRef<SVGGElement>(null);
   const photoGroupRefs = useRef<Array<SVGGElement | null>>([]);
   const morphFaceRefs = useRef<Array<SVGPathElement | null>>([]);
+  const aboutGroupRef = useRef<SVGGElement>(null);
+  const serviceGroupRef = useRef<SVGGElement>(null);
+  const aboutBoxRefs = useRef<Array<SVGPathElement | null>>([]);
+  const serviceBoxRefs = useRef<Array<SVGPathElement | null>>([]);
 
   useEffect(() => {
     if (!isInteractivePan || !subscribeCamera) return;
@@ -301,10 +361,119 @@ export function GeometricFace({
           ? 4 * blend * blend * blend
           : 1 - Math.pow(-2 * blend + 2, 3) / 2;
 
+      const about = frame.aboutBlend;
+      const aboutEased =
+        about < 0.5
+          ? 4 * about * about * about
+          : 1 - Math.pow(-2 * about + 2, 3) / 2;
+
+      const service = frame.serviceBlend;
+      const serviceEased =
+        service < 0.5
+          ? 4 * service * service * service
+          : 1 - Math.pow(-2 * service + 2, 3) / 2;
+
+      const panelMerge = Math.max(aboutEased, serviceEased);
+
+      if (aboutGroupRef.current) {
+        aboutGroupRef.current.style.display = aboutEased > 0.001 ? "" : "none";
+      }
+      if (serviceGroupRef.current) {
+        serviceGroupRef.current.style.display =
+          serviceEased > 0.001 ? "" : "none";
+      }
+
       for (let i = 0; i < projectPhotoVectors.length; i += 1) {
         const pose = getPanShardPose(i, frame.panX, frame.panY);
         const photoEl = photoGroupRefs.current[i];
         const morphEl = morphFaceRefs.current[i];
+        const aboutEl = aboutBoxRefs.current[i];
+        const serviceEl = serviceBoxRefs.current[i];
+
+        if (panelMerge > 0.001) {
+          // Determine target facet (About 1-panel vs Service 2-panel, or direct About <-> Service morph)
+          const aboutFacet = aboutBoxFacets[i];
+          const serviceFacet = serviceBoxFacets[i];
+
+          if (aboutEased > 0.001 && serviceEased > 0.001) {
+            // Direct smooth morph between About 1-panel and Service 2-panels
+            const ratio = serviceEased / (aboutEased + serviceEased);
+            if (morphEl) morphEl.style.display = "none";
+            if (photoEl) photoEl.style.opacity = "0";
+            if (aboutEl) {
+              if (ratio >= 0.5) {
+                aboutEl.style.display = "none";
+              } else {
+                const t = ratio * 2;
+                const tx = lerp(0, serviceFacet.cx - aboutFacet.cx, t);
+                const ty = lerp(0, serviceFacet.cy - aboutFacet.cy, t);
+                const sx = Math.max(0.05, 1 - t * 0.85);
+                aboutEl.style.display = "";
+                aboutEl.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, 1)`;
+                aboutEl.style.opacity = (0.94 * (1 - t)).toFixed(3);
+              }
+            }
+            if (serviceEl) {
+              if (ratio < 0.5) {
+                serviceEl.style.display = "none";
+              } else {
+                const t = (ratio - 0.5) * 2;
+                const tx = lerp(aboutFacet.cx - serviceFacet.cx, 0, t);
+                const ty = lerp(aboutFacet.cy - serviceFacet.cy, 0, t);
+                const sx = Math.max(0.05, lerp(0.15, 1, t));
+                serviceEl.style.display = "";
+                serviceEl.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, 1)`;
+                serviceEl.style.opacity = (0.94 * t).toFixed(3);
+              }
+            }
+            continue;
+          }
+
+          // Work <-> About or Work <-> Service
+          const activeFacet = serviceEased > aboutEased ? serviceFacet : aboutFacet;
+          const activeEl = serviceEased > aboutEased ? serviceEl : aboutEl;
+          const inactiveEl = serviceEased > aboutEased ? aboutEl : serviceEl;
+          if (inactiveEl) inactiveEl.style.display = "none";
+
+          if (panelMerge < 0.5) {
+            const flipOut = panelMerge * 2; // 0 -> 1
+            if (morphEl) morphEl.style.display = "none";
+            if (activeEl) activeEl.style.display = "none";
+            if (photoEl) {
+              const px = lerp(pose.x, activeFacet.cx, flipOut * 0.65);
+              const py = lerp(pose.y, activeFacet.cy, flipOut * 0.65);
+              const flipScaleX = Math.max(0.02, pose.scaleX * (1 - flipOut));
+              photoEl.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) rotate(${pose.turn.toFixed(2)}deg) scale(${flipScaleX.toFixed(4)}, ${pose.scaleY.toFixed(4)})`;
+              photoEl.style.opacity = (pose.opacity * (1 - flipOut * 0.35)).toFixed(4);
+            }
+          } else {
+            const mergeIn = (panelMerge - 0.5) * 2; // 0 -> 1
+            if (morphEl) morphEl.style.display = "none";
+            if (photoEl) {
+              photoEl.style.opacity = "0";
+            }
+            if (activeEl) {
+              const startX = lerp(pose.x, activeFacet.cx, 0.65) - activeFacet.cx;
+              const startY = lerp(pose.y, activeFacet.cy, 0.65) - activeFacet.cy;
+              const mx = lerp(startX, 0, mergeIn);
+              const my = lerp(startY, 0, mergeIn);
+              const msx = Math.max(0.04, lerp(0.04, 1, mergeIn));
+              const msy = lerp(0.85, 1, mergeIn);
+              const mturn = lerp(pose.turn, 0, mergeIn);
+              activeEl.style.display = "";
+              activeEl.style.transform = `translate3d(${mx.toFixed(2)}px, ${my.toFixed(2)}px, 0) rotate(${mturn.toFixed(2)}deg) scale(${msx.toFixed(4)}, ${msy.toFixed(4)})`;
+              activeEl.style.opacity = lerp(0.68, 0.94, mergeIn).toFixed(3);
+            }
+          }
+          continue;
+        }
+
+        if (aboutEl) {
+          aboutEl.style.display = "none";
+        }
+        if (serviceEl) {
+          serviceEl.style.display = "none";
+        }
 
         if (i < faceFragments.length) {
           const frag = faceFragments[i];
@@ -504,6 +673,50 @@ export function GeometricFace({
             </g>
           );
         })}
+        {isInteractivePan && (
+          <g ref={aboutGroupRef} style={{ display: "none" }} aria-hidden="true">
+            {aboutBoxFacets.map((facet, index) => (
+              <path
+                key={`about-facet-${index}`}
+                ref={(el) => {
+                  aboutBoxRefs.current[index] = el;
+                }}
+                className={styles.aboutBoxFacet}
+                style={{
+                  transformOrigin: `${facet.cx}px ${facet.cy}px`,
+                }}
+                d={facet.d}
+                fill={facet.fill}
+                stroke="rgba(142, 186, 255, 0.22)"
+                strokeLinejoin="round"
+                strokeWidth={1.2}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </g>
+        )}
+        {isInteractivePan && (
+          <g ref={serviceGroupRef} style={{ display: "none" }} aria-hidden="true">
+            {serviceBoxFacets.map((facet, index) => (
+              <path
+                key={`service-facet-${index}`}
+                ref={(el) => {
+                  serviceBoxRefs.current[index] = el;
+                }}
+                className={styles.aboutBoxFacet}
+                style={{
+                  transformOrigin: `${facet.cx}px ${facet.cy}px`,
+                }}
+                d={facet.d}
+                fill={facet.fill}
+                stroke="rgba(33, 194, 243, 0.24)"
+                strokeLinejoin="round"
+                strokeWidth={1.2}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </g>
+        )}
       </g>
 
       <g className={`${styles.eye} ${styles.eyeLeft}`}>

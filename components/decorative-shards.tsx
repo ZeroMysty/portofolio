@@ -58,6 +58,12 @@ export function DecorativeShards({
         svgRef.current.style.transform = `translate(-50%, -50%) perspective(1100px) rotateX(${(frame.tiltX * 0.65).toFixed(2)}deg) rotateY(${(frame.tiltY * 0.65).toFixed(2)}deg)`;
       }
 
+      const service = frame.serviceBlend;
+      const serviceEased =
+        service < 0.5
+          ? 4 * service * service * service
+          : 1 - Math.pow(-2 * service + 2, 3) / 2;
+
       for (let i = 0; i < decorativeRingShards.length; i += 1) {
         const el = shardRefs.current[i];
         if (!el) continue;
@@ -74,10 +80,12 @@ export function DecorativeShards({
           0,
           1 - Math.max(0, Math.abs(wrappedY) / (tileHeight / 2) - 0.56) / 0.44,
         );
-        const tx = viewBoxCenterX + wrappedX;
-        const ty = viewBoxCenterY + wrappedY;
+        const pushOut = 1 + serviceEased * 0.35;
+        const tx = viewBoxCenterX + wrappedX * pushOut;
+        const ty = viewBoxCenterY + wrappedY * pushOut;
         const scale = shard.scale * 0.34;
-        const opacity = 0.52 * edgeFadeX * edgeFadeY * frame.entryBlend;
+        const opacity =
+          0.52 * edgeFadeX * edgeFadeY * frame.entryBlend * (1 - serviceEased * 0.45);
         const turn = (i % 2 === 0 ? 1 : -1) * (shard.depthOffset * 16);
 
         el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${turn.toFixed(1)}deg) scale(${scale.toFixed(3)})`;

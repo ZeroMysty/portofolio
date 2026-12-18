@@ -1,3 +1,5 @@
+export type PortfolioSection = "work" | "about" | "service";
+
 export type CameraFrame = {
   panX: number;
   panY: number;
@@ -6,6 +8,8 @@ export type CameraFrame = {
   followX: number;
   followY: number;
   entryBlend: number;
+  aboutBlend: number;
+  serviceBlend: number;
 };
 
 export type CameraSubscriber = (frame: CameraFrame) => void;

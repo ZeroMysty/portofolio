@@ -9,7 +9,11 @@ import {
   type WheelEvent,
 } from "react";
 import { AmbientStars } from "./ambient-stars";
-import type { CameraFrame, CameraSubscriber } from "./camera-types";
+import type {
+  CameraFrame,
+  CameraSubscriber,
+  PortfolioSection,
+} from "./camera-types";
 import { CustomCursor } from "./custom-cursor";
 import { DecorativeShards } from "./decorative-shards";
 import {
@@ -37,6 +41,8 @@ export function PortfolioExperience() {
   const [isProjectZoomed, setIsProjectZoomed] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isHoveringProject, setIsHoveringProject] = useState(false);
+  const [activeSection, setActiveSection] = useState<PortfolioSection>("work");
+  const [visibleContent, setVisibleContent] = useState<"none" | "about" | "service">("none");
 
   const settledAssetCount = useRef(0);
   const loadingElapsed = useRef(false);
@@ -46,6 +52,12 @@ export function PortfolioExperience() {
   const currentFollowRef = useRef({ nx: 0, ny: 0 });
   const entryBlendRef = useRef(0);
   const entryStartRef = useRef<number | null>(null);
+  const aboutBlendRef = useRef(0);
+  const targetAboutRef = useRef(0);
+  const serviceBlendRef = useRef(0);
+  const targetServiceRef = useRef(0);
+  const activeSectionRef = useRef<PortfolioSection>("work");
+  const sectionTimerRef = useRef<number | null>(null);
   const cameraRafRef = useRef<number | null>(null);
   const rawAssetProgressRef = useRef(0);
   const subscribersRef = useRef(new Set<CameraSubscriber>());
@@ -193,17 +205,58 @@ export function PortfolioExperience() {
 
       const panAlpha = 1 - Math.exp(-8.5 * dt);
       const folAlpha = 1 - Math.exp(-6.0 * dt);
+      const sectionStep = dt / 0.92;
 
       if (reducedMotion) {
         cPan.x = tPan.x;
         cPan.y = tPan.y;
         cFol.nx = tFol.nx;
         cFol.ny = tFol.ny;
+        aboutBlendRef.current = targetAboutRef.current;
+        serviceBlendRef.current = targetServiceRef.current;
       } else {
         cPan.x += panDx * panAlpha;
         cPan.y += panDy * panAlpha;
         cFol.nx += folDx * folAlpha;
         cFol.ny += folDy * folAlpha;
+
+        if (aboutBlendRef.current < targetAboutRef.current) {
+          aboutBlendRef.current = Math.min(
+            targetAboutRef.current,
+            aboutBlendRef.current + sectionStep,
+          );
+        } else if (aboutBlendRef.current > targetAboutRef.current) {
+          aboutBlendRef.current = Math.max(
+            targetAboutRef.current,
+            aboutBlendRef.current - sectionStep,
+          );
+        }
+
+        if (serviceBlendRef.current < targetServiceRef.current) {
+          serviceBlendRef.current = Math.min(
+            targetServiceRef.current,
+            serviceBlendRef.current + sectionStep,
+          );
+        } else if (serviceBlendRef.current > targetServiceRef.current) {
+          serviceBlendRef.current = Math.max(
+            targetServiceRef.current,
+            serviceBlendRef.current - sectionStep,
+          );
+        }
+      }
+
+      if (
+        activeSectionRef.current === "about" &&
+        aboutBlendRef.current >= 0.96 &&
+        serviceBlendRef.current <= 0.04
+      ) {
+        setVisibleContent((prev) => (prev === "about" ? prev : "about"));
+      } else if (
+        activeSectionRef.current === "service" &&
+        serviceBlendRef.current >= 0.96 &&
+        aboutBlendRef.current <= 0.04
+      ) {
+        setVisibleContent((prev) => (prev === "service" ? prev : "service"));
       }
 
       emitCameraFrame({
@@ -214,11 +267,15 @@ export function PortfolioExperience() {
         followX: cFol.nx * -14,
         followY: cFol.ny * -10,
         entryBlend: entryBlendRef.current,
+        aboutBlend: aboutBlendRef.current,
+        serviceBlend: serviceBlendRef.current,
       });
 
       const isSettled =
         reducedMotion ||
         (entryBlendRef.current >= 1 &&
+          Math.abs(aboutBlendRef.current - targetAboutRef.current) < 0.001 &&
+          Math.abs(serviceBlendRef.current - targetServiceRef.current) < 0.001 &&
           Math.abs(panDx) < 0.08 &&
           Math.abs(panDy) < 0.08 &&
           Math.abs(folDx) < 0.001 &&
@@ -229,6 +286,8 @@ export function PortfolioExperience() {
         cPan.y = tPan.y;
         cFol.nx = tFol.nx;
         cFol.ny = tFol.ny;
+        aboutBlendRef.current = targetAboutRef.current;
+        serviceBlendRef.current = targetServiceRef.current;
         emitCameraFrame({
           panX: cPan.x,
           panY: cPan.y,
@@ -237,6 +296,8 @@ export function PortfolioExperience() {
           followX: cFol.nx * -14,
           followY: cFol.ny * -10,
           entryBlend: entryBlendRef.current,
+          aboutBlend: aboutBlendRef.current,
+          serviceBlend: serviceBlendRef.current,
         });
         cameraRafRef.current = null;
         return;
@@ -259,6 +320,8 @@ export function PortfolioExperience() {
         followX: currentFollowRef.current.nx * -14,
         followY: currentFollowRef.current.ny * -10,
         entryBlend: entryBlendRef.current,
+        aboutBlend: aboutBlendRef.current,
+        serviceBlend: serviceBlendRef.current,
       });
       return () => {
         subscribersRef.current.delete(cb);
@@ -307,8 +370,39 @@ export function PortfolioExperience() {
       if (cameraRafRef.current !== null) {
         window.cancelAnimationFrame(cameraRafRef.current);
       }
+      if (sectionTimerRef.current !== null) {
+        window.clearTimeout(sectionTimerRef.current);
+      }
     };
   }, []);
+
+  const handleSelectSection = (nextSection: PortfolioSection) => {
+    if (nextSection === activeSectionRef.current) return;
+
+    const prevSection = activeSectionRef.current;
+    activeSectionRef.current = nextSection;
+    setActiveSection(nextSection);
+    setVisibleContent("none");
+    setIsHoveringProject(false);
+
+    if (sectionTimerRef.current !== null) {
+      window.clearTimeout(sectionTimerRef.current);
+      sectionTimerRef.current = null;
+    }
+
+    const fadeOutDelay = prevSection === "work" ? 0 : 280;
+    const triggerTransition = () => {
+      targetAboutRef.current = nextSection === "about" ? 1 : 0;
+      targetServiceRef.current = nextSection === "service" ? 1 : 0;
+      startCameraLoop();
+    };
+
+    if (fadeOutDelay === 0) {
+      triggerTransition();
+    } else {
+      sectionTimerRef.current = window.setTimeout(triggerTransition, fadeOutDelay);
+    }
+  };
 
   const navigateProject = (direction: ProjectDirection) => {
     const nextIndex =
@@ -350,7 +444,7 @@ export function PortfolioExperience() {
   };
 
   const handleStagePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (stage !== "mosaic") return;
+    if (stage !== "mosaic" || activeSectionRef.current !== "work") return;
     if (event.button !== 0 && event.pointerType === "mouse") return;
     if ((event.target as HTMLElement).closest("button, a, nav")) return;
 
@@ -411,7 +505,7 @@ export function PortfolioExperience() {
   };
 
   const handleStageWheel = (event: WheelEvent<HTMLDivElement>) => {
-    if (stage !== "mosaic") return;
+    if (stage !== "mosaic" || activeSectionRef.current !== "work") return;
     handleWheelPan(event.deltaX, event.deltaY);
   };
 
@@ -447,6 +541,10 @@ export function PortfolioExperience() {
           activeProjectIndex={activeProjectIndex}
           isProjectZoomed={isProjectZoomed}
           isDragging={isDragging}
+          activeSection={activeSection}
+          visibleContent={visibleContent}
+          subscribeCamera={subscribeCamera}
+          onSelectSection={handleSelectSection}
           onNavigate={navigateProject}
         />
       )}

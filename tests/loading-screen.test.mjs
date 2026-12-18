@@ -86,7 +86,7 @@ test("renders the portfolio controls without rectangular project cards", () => {
 
   assert.match(markup, /Work/);
   assert.match(markup, /About/);
-  assert.match(markup, /Contact/);
+  assert.match(markup, /Service/);
   assert.match(markup, /Afterform Studio/);
   assert.match(markup, /aria-label="Proyek sebelumnya"/);
   assert.match(markup, /aria-label="Proyek berikutnya"/);
