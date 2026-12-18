@@ -1,0 +1,1344 @@
+.screen {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  background: transparent;
+}
+
+.screen[data-stage="mosaic"] {
+  z-index: 1;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.experienceStage {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.experienceStage svg,
+.experienceStage image,
+.experienceStage img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.photoShardGroup image {
+  pointer-events: none;
+}
+
+.viewportEdgeFade {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      var(--loader-bg) 0%,
+      rgba(7, 11, 20, 0.72) 7%,
+      transparent 20%,
+      transparent 80%,
+      rgba(7, 11, 20, 0.72) 93%,
+      var(--loader-bg) 100%
+    ),
+    linear-gradient(
+      to right,
+      var(--loader-bg) 0%,
+      transparent 10%,
+      transparent 90%,
+      var(--loader-bg) 100%
+    );
+  animation: splash-in 480ms ease-out both;
+}
+
+.introCurtain {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  background: #000000;
+  pointer-events: none;
+  animation: curtain-reveal 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.composition {
+  position: relative;
+  display: flex;
+  width: min(100%, 760px);
+  height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.81);
+  animation: composition-enter 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.screen[data-stage="exploding"] .composition,
+.screen[data-stage="mosaic"] .composition {
+  width: 100%;
+  transform: none;
+}
+
+.ambientStars {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.starLayer {
+  transform-box: view-box;
+  transform-origin: 720px 450px;
+  transform: scale(var(--star-scale, 1));
+  opacity: var(--star-layer-opacity, 1);
+  will-change: transform, opacity;
+}
+
+.decorativeBackground {
+  position: fixed;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 109vmin;
+  height: 100vmin;
+  transform: translate(-50%, -50%) perspective(1100px)
+    rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1500ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.decorativeBackground[data-stage="exploding"],
+.decorativeBackground[data-stage="mosaic"] {
+  opacity: 1;
+}
+
+.star {
+  fill: var(--star-color);
+  opacity: 0.38;
+  animation: star-twinkle 4.8s ease-in-out infinite;
+}
+
+.artwork {
+  position: relative;
+  width: min(86vw, 380px);
+  aspect-ratio: 1;
+}
+
+.screen[data-stage="exploding"] .artwork,
+.screen[data-stage="mosaic"] .artwork {
+  width: 100vw;
+  height: 100svh;
+  aspect-ratio: auto;
+  perspective: 1100px;
+  perspective-origin: center;
+}
+
+.orbitRings,
+.face {
+  position: absolute;
+  display: block;
+}
+
+.orbitRings {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.face {
+  top: 50%;
+  left: 50%;
+  width: 70.1%;
+  height: 64.3%;
+  transform-origin: center;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%);
+  transition:
+    left 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: visible;
+  will-change: transform;
+}
+
+.face[data-stage="loading"] {
+  left: 52.5%;
+}
+
+.screen[data-stage="exploding"] .face,
+.face[data-stage="mosaic"] {
+  width: 109vmin;
+  height: 100vmin;
+}
+
+.orbitWide {
+  fill: none;
+  stroke: var(--orbit-color);
+  stroke-dasharray: 2 8;
+  stroke-width: 1;
+  opacity: 0.72;
+}
+
+.orbitOuter,
+.orbitInner {
+  fill: none;
+  stroke: var(--orbit-color);
+}
+
+.orbitingSlow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-reverse 46s linear infinite;
+}
+
+.orbitShardCyan {
+  fill: var(--loader-cyan);
+  opacity: 0.55;
+}
+
+.orbitShardViolet {
+  fill: var(--loader-violet);
+  opacity: 0.6;
+}
+
+.orbitShardAmber {
+  fill: var(--loader-amber);
+  opacity: 0.55;
+}
+
+.orbitDot {
+  fill: var(--star-color);
+  opacity: 0.75;
+}
+
+.orbitOuter {
+  stroke-dasharray: 1 4;
+  stroke-width: 1;
+}
+
+.orbitInner {
+  stroke-width: 1;
+}
+
+.orbitBounds {
+  fill: transparent;
+}
+
+.orbitingMarkers {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit 32s linear infinite;
+}
+
+.cyanMarker {
+  fill: var(--loader-cyan);
+}
+
+.amberMarker {
+  fill: var(--loader-amber);
+}
+
+.violetMarker {
+  fill: var(--loader-violet);
+}
+
+.orbitCross {
+  fill: none;
+  stroke: var(--loader-cyan);
+  stroke-width: 1;
+  opacity: 0.76;
+}
+
+.faceMesh {
+  stroke-linejoin: round;
+  transform-box: view-box;
+  transform-origin: center;
+  transform-style: preserve-3d;
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease;
+  will-change: transform, opacity;
+}
+
+.face[data-stage="loading"] .faceMesh {
+  animation: face-float 4.2s ease-in-out infinite;
+}
+
+.face[data-stage="mosaic"][data-project-zoomed="true"] .faceMesh {
+  opacity: var(--mesh-opacity, 1);
+  transform: translate3d(var(--camera-x), var(--camera-y), var(--camera-z))
+    scale(var(--camera-scale));
+}
+
+.face[data-stage="mosaic"][data-continuous-zoom="true"] .faceMesh {
+  transition: none;
+  transform: translate3d(var(--follow-x, 0px), var(--follow-y, 0px), 0)
+    rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+
+.projectShard {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform-style: preserve-3d;
+}
+
+.projectShardLabel {
+  fill: var(--loader-white);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 5.2px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(
+    calc(1 / var(--fragment-scale-x, 1)),
+    calc(1 / var(--fragment-scale-y, 1))
+  );
+  transition: opacity 220ms ease;
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.eyeRight {
+  animation-delay: 0.08s;
+}
+
+.pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gaze 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mouth-move 3.2s ease-in-out infinite;
+}
+
+.panicMouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.screen[data-stage="panic"] .face {
+  animation: panic-shake 1050ms cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+}
+
+.face[data-stage="panic"] .faceMesh {
+  animation: panic-glow 1050ms ease-in forwards;
+}
+
+.face[data-stage="panic"] .eye {
+  animation: panic-eyes 380ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+}
+
+.face[data-stage="panic"] .pupil {
+  animation: panic-pupil 380ms ease-out 260ms forwards;
+}
+
+.face[data-stage="panic"] .mouth {
+  animation: none;
+  opacity: 0;
+  transition: opacity 140ms ease 240ms;
+}
+
+.face[data-stage="panic"] .panicMouth {
+  animation: panic-mouth-open 340ms cubic-bezier(0.34, 1.56, 0.64, 1) 260ms forwards;
+}
+
+.face[data-stage="mosaic"] .projectShard {
+  opacity: 0.68;
+  transform: translate3d(var(--fragment-x), var(--fragment-y), 0)
+    rotate(var(--fragment-turn))
+    scale(var(--fragment-scale-x), var(--fragment-scale-y));
+  transition:
+    opacity 320ms ease,
+    filter 320ms ease;
+}
+
+.face[data-stage="mosaic"][data-project-zoomed="true"] .projectShard {
+  opacity: 0.52;
+}
+
+.face[data-stage="mosaic"][data-continuous-zoom="true"] .projectShard {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+
+.photoShardGroup {
+  will-change: transform, opacity;
+}
+
+.projectFloatA {
+  transform-origin: 0px 0px;
+  animation: project-float-a 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.projectFloatB {
+  transform-origin: 0px 0px;
+  animation: project-float-b 8.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes project-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(2px, -4.5px, 0) rotate(0.9deg);
+  }
+}
+
+@keyframes project-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(-2.5px, 4px, 0) rotate(-0.9deg);
+  }
+}
+
+.face[data-stage="mosaic"][data-continuous-zoom="true"]
+  .projectShard:hover
+  .faceFragmentOutline {
+  stroke: var(--loader-cyan);
+  stroke-width: 3.5;
+}
+
+.face[data-stage="mosaic"][data-continuous-zoom="true"]
+  .projectShard
+  .photoShardGroup {
+  transition: filter 260ms ease;
+}
+
+.face[data-stage="mosaic"][data-continuous-zoom="true"]
+  .projectShard
+  image {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.face[data-stage="mosaic"][data-continuous-zoom="true"]
+  .projectShard:hover
+  image {
+  transform: scale(1.08);
+}
+
+.face[data-stage="mosaic"][data-continuous-zoom="true"]
+  .projectShard:hover
+  .photoShardGroup {
+  filter: brightness(1.18) contrast(1.05);
+}
+
+.experienceStage[data-dragging="true"]
+  .face[data-stage="mosaic"][data-continuous-zoom="true"]
+  .projectShard:hover
+  .photoShardGroup {
+  filter: none;
+}
+
+.projectShardImageGroup {
+  animation: splash-in 480ms ease-out both;
+}
+
+.face[data-stage="mosaic"][data-project-zoomed="true"]
+  .projectShard[data-project-active="true"] {
+  opacity: var(--tunnel-opacity, 1);
+  filter: drop-shadow(0 0 12px rgba(33, 194, 243, 0.32));
+}
+
+.face[data-stage="mosaic"] .projectShardLabel {
+  opacity: 0.78;
+}
+
+.face[data-stage="mosaic"][data-project-zoomed="true"]
+  .projectShard[data-project-active="true"]
+  .projectShardLabel {
+  opacity: 1;
+}
+
+.orbitRings {
+  transition:
+    opacity 380ms ease,
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.screen[data-stage="exploding"] .orbitRings,
+.screen[data-stage="exploding"] .progressGroup,
+.screen[data-stage="mosaic"] .orbitRings,
+.screen[data-stage="mosaic"] .progressGroup {
+  opacity: 0;
+  transform: scale(1.12);
+  pointer-events: none;
+}
+
+.face[data-stage="mosaic"] .eye,
+.face[data-stage="mosaic"] .mouth,
+.face[data-stage="mosaic"] .panicMouth {
+  opacity: 0;
+  animation: none;
+}
+
+.face[data-stage="exploding"] .faceMesh {
+  animation: shatter-flash 420ms ease-out forwards;
+}
+
+.face[data-stage="exploding"] .projectShard {
+  animation: face-explode 860ms cubic-bezier(0.16, 1, 0.3, 1)
+    calc(var(--fragment-delay) * 0.65) forwards;
+}
+
+.face[data-stage="exploding"] .eye {
+  transform: scale(1.08, 1.32);
+  animation: face-fade 200ms ease-out forwards;
+}
+
+.face[data-stage="exploding"] .mouth {
+  opacity: 0;
+  animation: none;
+}
+
+.face[data-stage="exploding"] .panicMouth {
+  animation: face-fade 200ms ease-out forwards;
+}
+
+.progressGroup {
+  position: absolute;
+  top: calc(50% + min(43vw, 195px));
+  left: 50%;
+  width: 180px;
+  transform: translateX(-50%);
+  transition:
+    opacity 380ms ease,
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  background: var(--orbit-color);
+}
+
+.progressFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--loader-cyan);
+  box-shadow: 0 0 10px var(--loader-cyan);
+  transition: width 100ms linear;
+}
+
+.progressDetails {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.progressValue {
+  color: var(--loader-white);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.progressCaption {
+  color: var(--loader-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.splashScreen {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  min-height: 100svh;
+  overflow: hidden;
+  background: transparent;
+  opacity: 0;
+  animation: splash-in 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.splashHeader,
+.projectZoomControls,
+.splashFooter {
+  pointer-events: auto;
+}
+
+.splashScreen:focus-visible {
+  outline: 1px solid var(--loader-cyan);
+  outline-offset: -8px;
+}
+
+.splashHeader {
+  position: absolute;
+  z-index: 4;
+  top: calc(5.2% + env(safe-area-inset-top));
+  right: max(4.8%, env(safe-area-inset-right));
+  left: max(4.8%, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: start;
+  animation: ui-drop 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolioMark {
+  position: relative;
+  display: block;
+  width: clamp(24px, 3.2vw, 42px);
+  aspect-ratio: 660 / 631;
+}
+
+.splashNavigation {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 28px);
+  padding-top: 2px;
+  color: var(--loader-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(6px, 0.55vw, 8px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.languageLabel {
+  justify-self: end;
+  padding-top: 2px;
+  color: var(--loader-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(6px, 0.55vw, 8px);
+  letter-spacing: 0.14em;
+}
+
+.projectZoomControls {
+  position: absolute;
+  z-index: 4;
+  bottom: max(5%, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(-50%);
+  animation: ui-rise-center 640ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.projectZoomControl {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--loader-muted);
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.projectZoomControl:hover {
+  color: var(--loader-cyan);
+}
+
+.projectZoomControl:active {
+  transform: scale(0.92);
+}
+
+.projectZoomControl:focus-visible {
+  outline: 2px solid var(--loader-cyan);
+  outline-offset: 3px;
+}
+
+.projectZoomControl svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.projectZoomCounter {
+  color: var(--loader-cyan);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.splashFooter {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(5.2% + env(safe-area-inset-bottom));
+  left: max(4.8%, env(safe-area-inset-left));
+  color: var(--loader-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 6px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: ui-rise 640ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+@keyframes curtain-reveal {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes composition-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(0.81);
+  }
+}
+
+@keyframes face-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate3d(4px, -6px, 0) rotate(1.3deg);
+  }
+
+  50% {
+    transform: translate3d(-2px, -9px, 0) rotate(-0.6deg);
+  }
+
+  75% {
+    transform: translate3d(-5px, 4px, 0) rotate(-1.4deg);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes orbit-reverse {
+  to {
+    transform: rotate(-1turn);
+  }
+}
+
+@keyframes panic-shake {
+  0% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  12% {
+    transform: translate(-50%, -50%) translate3d(-1.5px, 0.5px, 0) rotate(-0.6deg) scale(1.01);
+  }
+
+  24% {
+    transform: translate(-50%, -50%) translate3d(2px, -1px, 0) rotate(0.8deg) scale(1.015);
+  }
+
+  36% {
+    transform: translate(-50%, -50%) translate3d(-3px, 1.5px, 0) rotate(-1.4deg) scale(1.025);
+  }
+
+  48% {
+    transform: translate(-50%, -50%) translate3d(3.5px, -2px, 0) rotate(1.8deg) scale(1.03);
+  }
+
+  60% {
+    transform: translate(-50%, -50%) translate3d(-4px, 2px, 0) rotate(-2.2deg) scale(1.038);
+  }
+
+  72% {
+    transform: translate(-50%, -50%) translate3d(4.5px, -2.5px, 0) rotate(2.4deg) scale(1.045);
+  }
+
+  84% {
+    transform: translate(-50%, -50%) translate3d(-5px, 2px, 0) rotate(-2.6deg) scale(1.052);
+  }
+
+  92% {
+    transform: translate(-50%, -50%) translate3d(4px, -1.5px, 0) rotate(2deg) scale(1.06);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) rotate(0deg) scale(1.07);
+  }
+}
+
+@keyframes panic-glow {
+  0% {
+    filter: drop-shadow(0 0 0 rgba(33, 194, 243, 0));
+  }
+
+  65% {
+    filter: drop-shadow(0 0 10px rgba(33, 194, 243, 0.35));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 22px rgba(255, 159, 10, 0.55));
+  }
+}
+
+@keyframes panic-eyes {
+  0% {
+    transform: scale(1, 1);
+  }
+
+  60% {
+    transform: scale(1.1, 1.38);
+  }
+
+  100% {
+    transform: scale(1.08, 1.32);
+  }
+}
+
+@keyframes panic-pupil {
+  0% {
+    transform: scale(1);
+  }
+
+  60% {
+    transform: scale(0.76) translate(1px, -1px);
+  }
+
+  100% {
+    transform: scale(0.82) translate(-1px, 0);
+  }
+}
+
+@keyframes panic-mouth-open {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shatter-flash {
+  0% {
+    filter: brightness(1.45) drop-shadow(0 0 24px rgba(133, 229, 255, 0.7));
+  }
+
+  100% {
+    filter: brightness(1) drop-shadow(0 0 0 rgba(133, 229, 255, 0));
+  }
+}
+
+@keyframes face-explode {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  22% {
+    opacity: 0.94;
+    transform: translate3d(
+        calc(var(--fragment-x) * 1.06),
+        calc(var(--fragment-y) * 1.06),
+        40px
+      )
+      rotate(calc(var(--fragment-turn) * 1.08))
+      scale(
+        calc(var(--fragment-scale-x) * 1.04),
+        calc(var(--fragment-scale-y) * 1.04)
+      );
+  }
+
+  100% {
+    opacity: 0.68;
+    transform: translate3d(var(--fragment-x), var(--fragment-y), 0)
+      rotate(var(--fragment-turn))
+      scale(var(--fragment-scale-x), var(--fragment-scale-y));
+  }
+}
+
+@keyframes face-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes splash-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-rise-center {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  38%,
+  46%,
+  52%,
+  60%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  42% {
+    transform: scaleY(0.06);
+  }
+
+  56% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes gaze {
+  0%,
+  12%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  24%,
+  36% {
+    transform: translate3d(4.5px, -1px, 0);
+  }
+
+  50%,
+  64% {
+    transform: translate3d(-4.5px, 1px, 0);
+  }
+
+  76%,
+  88% {
+    transform: translate3d(2px, 2px, 0);
+  }
+}
+
+@keyframes mouth-move {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+
+  35% {
+    transform: translateY(1.5px) scale(0.94, 0.86);
+  }
+
+  70% {
+    transform: translateY(-1px) scale(1.06, 0.92);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.62;
+  }
+}
+
+.fallingStar {
+  opacity: 0;
+  animation: falling-star 5.5s linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes falling-star {
+  0% {
+    opacity: 0;
+    transform: translate3d(-140px, -82px, 0);
+  }
+
+  5% {
+    opacity: 0.95;
+  }
+
+  22% {
+    opacity: 0.85;
+    transform: translate3d(260px, 152px, 0);
+  }
+
+  28%,
+  100% {
+    opacity: 0;
+    transform: translate3d(360px, 210px, 0);
+  }
+}
+
+.decorDriftA {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: decor-drift-a 7.5s ease-in-out infinite;
+}
+
+.decorDriftB {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: decor-drift-b 9.2s ease-in-out infinite;
+}
+
+.decorDriftC {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: decor-drift-c 11s ease-in-out infinite;
+}
+
+.decorPulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: decor-pulse 4.6s ease-in-out infinite;
+}
+
+@keyframes decor-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(4px, -6px, 0) rotate(8deg);
+  }
+}
+
+@keyframes decor-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(-5px, 5px, 0) rotate(-10deg);
+  }
+}
+
+@keyframes decor-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: translate3d(3px, 6px, 0) rotate(12deg) scale(1.06);
+  }
+}
+
+@keyframes decor-pulse {
+  0%,
+  100% {
+    transform: scale(0.88) rotate(0deg);
+  }
+
+  50% {
+    transform: scale(1.16) rotate(14deg);
+  }
+}
+
+.customCursorLayer {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cursorTrailSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cursorTrailPath {
+  filter: drop-shadow(0 0 6px rgba(33, 194, 243, 0.45));
+}
+
+.cursorReticle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  margin-left: -14px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  will-change: transform;
+}
+
+.cursorVector {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cursorOuterDiamond {
+  fill: rgba(33, 194, 243, 0.08);
+  stroke: var(--loader-cyan);
+  stroke-width: 1.4;
+  transition:
+    stroke 180ms ease,
+    fill 180ms ease;
+}
+
+.cursorInnerDiamond {
+  fill: none;
+  stroke: var(--loader-white);
+  stroke-width: 1;
+  opacity: 0.85;
+}
+
+.cursorCenterDot {
+  fill: var(--loader-white);
+}
+
+.customCursorLayer[data-hovering="true"] .cursorVector {
+  transform: scale(1.38) rotate(45deg);
+}
+
+.customCursorLayer[data-hovering="true"] .cursorOuterDiamond {
+  fill: rgba(33, 194, 243, 0.18);
+  stroke: var(--loader-white);
+}
+
+.customCursorLayer[data-dragging="true"] .cursorVector {
+  transform: scale(0.76) rotate(-45deg);
+}
+
+.customCursorLayer[data-dragging="true"] .cursorOuterDiamond {
+  stroke: var(--loader-amber);
+}
+
+@media (pointer: fine) {
+  .experienceStage[data-stage="mosaic"],
+  .experienceStage[data-stage="mosaic"] * {
+    cursor: none !important;
+  }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .customCursorLayer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introCurtain {
+    display: none;
+  }
+
+  .composition,
+  .star,
+  .fallingStar,
+  .projectFloatA,
+  .projectFloatB,
+  .decorDriftA,
+  .decorDriftB,
+  .decorDriftC,
+  .decorPulse,
+  .orbitingSlow,
+  .orbitingMarkers,
+  .eye,
+  .pupil,
+  .mouth,
+  .projectShard,
+  .projectShardLabel,
+  .projectZoomControl,
+  .face[data-stage="loading"] .faceMesh,
+  .face[data-stage="panic"] .faceMesh,
+  .face[data-stage="panic"] .eye,
+  .face[data-stage="panic"] .pupil,
+  .face[data-stage="panic"] .panicMouth,
+  .screen[data-stage="panic"] .face,
+  .face[data-stage="exploding"] .faceMesh,
+  .face[data-stage="exploding"] .projectShard,
+  .face[data-stage="exploding"] .eye,
+  .face[data-stage="exploding"] .mouth,
+  .face[data-stage="exploding"] .panicMouth,
+  .splashScreen,
+  .splashHeader,
+  .projectZoomControls,
+  .splashFooter {
+    animation: none;
+  }
+
+  .splashScreen {
+    opacity: 1;
+  }
+
+  .face[data-stage="mosaic"] .projectShard,
+  .faceMesh,
+  .projectShardLabel,
+  .projectZoomControl,
+  .orbitRings,
+  .progressGroup,
+  .progressFill,
+  .composition {
+    transition: none;
+  }
+
+  .face[data-stage="exploding"] .projectShard {
+    opacity: 0.68;
+    transform: translate3d(var(--fragment-x), var(--fragment-y), 0)
+      rotate(var(--fragment-turn))
+      scale(var(--fragment-scale-x), var(--fragment-scale-y));
+  }
+}
+
+@media (max-width: 600px) {
+  .splashHeader {
+    grid-template-columns: 1fr 2.4fr 1fr;
+    right: max(5%, env(safe-area-inset-right));
+    left: max(5%, env(safe-area-inset-left));
+  }
+
+  .splashNavigation {
+    gap: 10px;
+    font-size: 6px;
+  }
+
+  .languageLabel {
+    font-size: 6px;
+  }
+
+  .splashFooter {
+    left: max(5%, env(safe-area-inset-left));
+  }
+}
+
+@media (min-width: 601px) {
+  .artwork {
+    width: min(43vw, 760px);
+  }
+
+  .progressGroup {
+    top: calc(50% + min(19vw, 315px));
+    width: min(20vw, 360px);
+  }
+
+  .progressTrack {
+    height: 3px;
+  }
+
+  .progressValue {
+    font-size: clamp(24px, 1.8vw, 34px);
+  }
+
+  .progressCaption {
+    font-size: clamp(7px, 0.55vw, 10px);
+  }
+}
+
+@media (max-height: 500px) {
+  .splashHeader {
+    top: max(12px, env(safe-area-inset-top));
+  }
+
+  .splashFooter {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .projectZoomControls {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}

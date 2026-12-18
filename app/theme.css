@@ -1,0 +1,33 @@
+:root {
+  --loader-bg: #070b14;
+  --loader-white: #f3f7ff;
+  --loader-muted: #8290a6;
+  --loader-cyan: #21c2f3;
+  --loader-amber: #ff9f0a;
+  --loader-violet: #777df0;
+  --orbit-color: #1b2940;
+  --star-color: #8ebaff;
+  --face-stroke: #05080f;
+  --face-eye-white: #f1f5f9;
+  --face-facet-01: #7c8df9;
+  --face-facet-02: #5b61d3;
+  --face-facet-03: #40479e;
+  --face-facet-04: #5558c7;
+  --face-facet-05: #313d7c;
+  --face-facet-06: #202d5c;
+  --face-facet-07: #34448c;
+  --face-facet-08: #167dae;
+  --face-facet-09: #38bdf8;
+  --face-facet-10: #85e5ff;
+  --face-facet-11: #178cca;
+  --face-facet-12: #818cf8;
+  --face-facet-13: #29b0e7;
+  --face-facet-14: #c0f1ff;
+  --face-facet-15: #a5edff;
+  --face-facet-16: #5a64d0;
+  --face-facet-17: #4658ae;
+  --portfolio-blue: #167fa8;
+  --portfolio-cyan: #20afe1;
+  --portfolio-azure: #1489bb;
+  --portfolio-indigo: #354a8d;
+}
